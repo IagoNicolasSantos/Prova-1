@@ -1,0 +1,224 @@
+:root {
+    --bg-dark: #121212;
+    --card-bg: #1e1e24;
+    --primary: #4ecca3;
+    --text-main: #eeeeee;
+    --text-muted: #888888;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+    margin: 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 500px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.task-app {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.task-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+input {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: #2a2a35;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border: 1px solid var(--primary);
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    background: var(--primary);
+    color: #121212;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #45b38f;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+li {
+    background: #2a2a35;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+    user-select: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+li:hover {
+    background: #363645;
+}
+
+.task-text {
+    flex: 1;
+    word-break: break-word;
+    margin-right: 10px;
+}
+
+.actions {
+    display: flex;
+    gap: 6px;
+}
+
+.btn-edit,
+.btn-delete {
+    padding: 8px 12px;
+    font-size: 14px;
+    background: #363645;
+    color: white;
+}
+
+.btn-edit:hover {
+    background: #ffa000;
+}
+
+.btn-delete:hover {
+    background: #d32f2f;
+    color: white;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+.completed .task-text {
+    text-decoration: line-through;
+}
+
+.stats {
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9em;
+    color: var(--text-muted);
+}
+/* ====== ESTILOS DO MODAL ====== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: white;
+    color: #333;
+    padding: 20px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 350px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.modal-content p {
+    margin: 0 0 15px 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.modal-content input {
+    width: 100%;
+    box-sizing: border-box;
+    background: white;
+    color: #333;
+    border: 1px solid #ccc; /* Borda cinzenta padrão */
+    margin-bottom: 20px;
+    padding: 10px; /* Adicionado um pouco de padding para ficar mais elegante */
+    border-radius: 4px;
+    outline: none; /* Remove o contorno padrão do navegador */
+}
+
+/* Alterado: Borda mais escura ao focar, sem verde */
+.modal-content input:focus {
+    border: 1px solid #888; 
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.modal-actions button {
+    background: transparent;
+    color: #888; /* Cor neutra para Cancelar */
+    padding: 8px 15px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.modal-actions button:hover {
+    background: #f0f0f0;
+    color: #333;
+}
+
+/* Alterado: Botão OK agora usa tons de cinzento escuro, sem verde */
+#btn-save-edit {
+    color: #333; /* Texto escuro */
+}
+#btn-save-edit:hover {
+    background: #e0e0e0; /* Fundo ligeiramente mais escuro no hover */
+}
